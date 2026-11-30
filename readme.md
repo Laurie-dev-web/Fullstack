@@ -141,3 +141,8 @@ copier coller de mon app.get(:id)
 -on retire get et ces valeurs et on met DELETE au lieu de SELECT.
 
 -ajout du bouton supprimer.
+
+**Ajout de bouton ("Entrée", "Plat", "Dessert")**
+
+-Ajout d'une navbar qui return mes boutton avec un state.
+-HomePage import de la NavBar +

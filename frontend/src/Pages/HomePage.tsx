@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { Recette } from "../types/Recettes";
 import "./HomePage.css";
+import NavBar from "../components/Navbar";
+
 export default function HomePage() {
   const [recettes, setrecettes] = useState<Recette[]>([]);
+  const [categorie, setCategorie] = useState("");
 
   useEffect(() => {
     async function fetchData() {
@@ -14,10 +17,17 @@ export default function HomePage() {
     fetchData();
   }, []);
 
+  const recettesFiltrees = recettes.filter(
+    (recette) => categorie === "" || recette.type_plat === categorie,
+  );
+
   return (
     <section className="container">
       <h1 className="title">pixel&poêle</h1>
-      {recettes.map((recette) => (
+
+      <NavBar setCategorie={setCategorie} />
+
+      {recettesFiltrees.map((recette) => (
         <article key={recette.id} className="article">
           <Link to={`/${recette.id}`}>
             <p>{recette.title}</p>
