@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import RecettePage from "./pages/RecettePage";
 import Header from "./components/Header";
+import CreateRecettePage from "./pages/CreateRecettePage";
 
 function App() {
   return (
@@ -10,7 +11,8 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/:id" element={<RecettePage />} />
+        <Route path="/recettes/:id" element={<RecettePage />} />
+        <Route path="/createRecette" element={<CreateRecettePage />} />
       </Routes>
     </>
   );

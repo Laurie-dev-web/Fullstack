@@ -1,4 +1,8 @@
-function NavBar({ setCategorie }) {
+type NavBarProps = {
+  setCategorie: (categorie: string) => void;
+};
+
+function NavBar({ setCategorie }: NavBarProps) {
   return (
     <nav>
       <button onClick={() => setCategorie("Entrée")}>Entrée</button>

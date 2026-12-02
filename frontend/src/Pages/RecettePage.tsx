@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import type { Recette } from "../types/Recettes";
+import "./RecettePage.css";
 
 export default function RecettePage() {
   const navigation = useNavigate();

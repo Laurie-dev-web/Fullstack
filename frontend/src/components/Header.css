@@ -1,0 +1,13 @@
+header {
+  background-image: url("../../public/wallpaper.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 200px;
+  width: 100%;
+}
+
+.text_burger {
+  text-decoration: none;
+  color: black;
+}

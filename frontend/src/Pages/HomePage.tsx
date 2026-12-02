@@ -23,19 +23,21 @@ export default function HomePage() {
 
   return (
     <section className="container">
-      <h1 className="title">pixel&poêle</h1>
-
-      <NavBar setCategorie={setCategorie} />
-
-      {recettesFiltrees.map((recette) => (
-        <article key={recette.id} className="article">
-          <Link to={`/${recette.id}`}>
-            <p>{recette.title}</p>
-            <p>{recette.video_game}</p>
-            <p>{recette.portions_par_personne}</p>
-          </Link>
-        </article>
-      ))}
+      <h1 className="title">
+        pixel&poêle
+        <NavBar setCategorie={setCategorie} />
+      </h1>
+      <div className="recettes-grid">
+        {recettesFiltrees.map((recette) => (
+          <article key={recette.id} className="article">
+            <Link to={`/recettes/${recette.id}`}>
+              <p>{recette.title}</p>
+              <p>{recette.video_game}</p>
+              <p>{recette.portions_par_personne}</p>
+            </Link>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

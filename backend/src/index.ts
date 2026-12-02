@@ -36,6 +36,20 @@ app.delete("/Recettes/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
+app.post("/Recettes/:id", async (req, res) => {
+  const { rows } = await db.query(
+    `INSERT INTO recette (title, video_game, type_plat, description, portions_par_personne) VALUES ($1, $2, $3, $4, $5)`,
+    [
+      req.body.title,
+      req.body.video_game,
+      req.body.type_plat,
+      req.body.description,
+      req.body.portions_par_personne,
+    ],
+  );
+  res.json(rows[0]);
+});
+
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
