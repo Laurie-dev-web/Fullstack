@@ -1,4 +1,4 @@
-import express from "express";
+import express, { json } from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
@@ -7,6 +7,8 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+
+app.use(json());
 
 const db = new Pool({
   host: process.env.PG_HOST,
@@ -36,7 +38,7 @@ app.delete("/Recettes/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
-app.post("/Recettes/:id", async (req, res) => {
+app.post("/createRecettes", async (req, res) => {
   const { rows } = await db.query(
     `INSERT INTO recette (title, video_game, type_plat, description, portions_par_personne) VALUES ($1, $2, $3, $4, $5)`,
     [

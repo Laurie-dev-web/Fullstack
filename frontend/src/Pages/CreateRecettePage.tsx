@@ -1,13 +1,16 @@
 import type { SubmitEvent } from "react";
 import "./CreateRecettePage.css";
+import { useNavigate } from "react-router";
 
 export default function CreateRecettePage() {
+  const navigate = useNavigate();
+
   const hSubmit = (evt: SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
     const formData = new FormData(evt.target);
     const data = Object.fromEntries(formData);
 
-    fetch("http://localhost:3000/recettes", {
+    fetch("http://localhost:3000/createRecettes", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -24,7 +27,7 @@ export default function CreateRecettePage() {
         </label>
         <label>
           Nom du Jeu video
-          <input type="text" name="title" />
+          <input type="text" name="video_game" />
         </label>
         <label>
           Type de plat
@@ -42,14 +45,16 @@ export default function CreateRecettePage() {
             min="1"
             max="20"
             step="1"
-            name="title"
+            name="portions_par_personne"
           />
         </label>
         <label>
           Description
           <textarea name="description"></textarea>
         </label>
-        <button type="submit">Enregistrer</button>
+        <button type="submit" onClick={() => navigate("/")}>
+          Enregistrer
+        </button>
       </form>
     </>
   );
