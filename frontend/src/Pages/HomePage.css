@@ -1,0 +1,56 @@
+.title {
+  background-color: #f0e8d6;
+  padding: 1rem;
+}
+
+.recettes-grid {
+  display: grid;
+  margin-left: -10rem;
+  grid-template-columns: 1fr;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+}
+
+.article {
+  position: relative;
+  margin: 1em;
+  margin-top: 3rem;
+  width: 15rem;
+  height: 8rem;
+  background-color: #f0e8d6;
+  box-shadow: 0 -3rem 0 -1rem #910714;
+  display: grid;
+  place-items: center;
+}
+
+.article::before {
+  content: "";
+  position: absolute;
+  left: -4rem;
+  top: -2rem;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  box-shadow: 0 0 0 2rem #f0f0f0;
+  z-index: 0;
+}
+
+.article a {
+  position: absolute;
+  left: -6rem;
+  top: -4rem;
+  width: 12rem;
+  height: 12rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/*desktop*/
+@media (min-width: 768px) {
+  .recettes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

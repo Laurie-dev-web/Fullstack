@@ -1,0 +1,19 @@
+header {
+  background-image: url("../../public/wallpaper.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  min-height: 5em;
+}
+
+.text_burger {
+  text-decoration: none;
+  color: black;
+}
+
+/*desktop*/
+@media (min-width: 768px) {
+  header {
+    min-height: 10em;
+  }
+}
