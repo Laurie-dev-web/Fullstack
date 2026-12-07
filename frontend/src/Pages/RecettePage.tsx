@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import type { Recette } from "../types/Recettes";
 import "./RecettePage.css";
 
@@ -35,6 +35,7 @@ export default function RecettePage() {
       <h1>
         {recette.title} (n°{id})
         <button onClick={hDeletedRecette}>supprimer</button>
+        <Link to={`/editRecette/${id}`}>Edit</Link>
       </h1>
       <p>{recette.video_game}</p>
       <p>{recette.portions_par_personne}</p>

@@ -52,6 +52,14 @@ app.post("/createRecettes", async (req, res) => {
   res.json(rows[0]);
 });
 
+app.put("/editRecette/:id", async (req, res) => {
+  const { rows } = await db.query(
+    `UPDATE recette SET title=$1, description=$2 WHERE id=$3`,
+    [req.body.title, req.body.description, Number(req.params.id)],
+  );
+  res.json(rows[0]);
+});
+
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
